@@ -289,6 +289,9 @@ h3{font:560 23px/1.15 var(--serif);letter-spacing:-.01em}
 .f-prop{border-left:3px solid var(--senal);padding:2px 0 2px 16px;margin:0 0 26px;max-width:36em}
 .f-prop b{display:block;font:600 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--senal-osc);margin-bottom:9px}
 .f-prop p{font-size:16px;line-height:1.5;color:var(--tinta2)}
+.f-prop .f-pre{margin-top:10px;font-weight:600;color:var(--tinta)}
+.prog-c{display:grid;gap:14px}
+@media(min-width:620px){.prog-c{grid-template-columns:1fr 1.4fr;column-gap:14px;align-items:end}.prog-c>.ancho{grid-column:1/-1}}
 .f-intro{margin-top:14px;max-width:34em;color:var(--tinta2);font-size:17.5px;line-height:1.5}
 .f-ayuda{margin-top:24px;background:var(--senal-suave);border-radius:var(--r);padding:20px 22px}
 .f-ayuda b{display:block;font:600 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--senal-osc);margin-bottom:10px}
@@ -358,19 +361,19 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
 .muestra-t+.muestra-c{margin-bottom:18px}
 /* tarjeta física: 11 x 7 cm, se arma con los datos y los colores del formulario */
 .tf-caja{container-type:inline-size;max-width:440px}
-.tf{--fp:#0E1A2B;--fa:#C2A36B;--ft:#0E1A2B;position:relative;aspect-ratio:11/7;background:linear-gradient(165deg,#fff,#F6F7F9);border-radius:14px;border-radius:4.4cqw;overflow:hidden;display:grid;grid-template-columns:34% auto minmax(0,1fr);align-items:center;padding:0 4% 6% 4.5%;box-shadow:0 0 0 1px rgba(15,18,20,.09),0 16px 30px -18px rgba(15,18,20,.45);color:#141E2B;font-family:var(--sans);font-size:10px;font-size:2.9cqw;line-height:1.25;text-align:left}
+.tf{--fp:#0E1A2B;--fa:#C2A36B;--ft:#0E1A2B;position:relative;aspect-ratio:11/7;background:linear-gradient(165deg,#fff,#F6F7F9);border-radius:14px;border-radius:4.4cqw;overflow:hidden;display:grid;grid-template-columns:34% auto minmax(0,1fr);align-items:center;padding:0 4% 6% 4.5%;box-shadow:0 0 0 1px rgba(15,18,20,.09),0 16px 30px -18px rgba(15,18,20,.45);color:#141E2B;font-family:var(--sans);font-size:10px;font-size:2.8cqw;line-height:1.25;text-align:left}
 .tf-l{display:grid;place-items:center;padding-right:5%;min-width:0;height:62%}
 .tf-l img{width:100%;height:100%;object-fit:contain}
 .tf-l span{font-weight:800;font-size:1.25em;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;color:var(--ft);text-align:center;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .tf-v{width:.32em;min-width:2px;height:66%;background:var(--fa);border-radius:1px}
-.tf-d{padding-left:6%;min-width:0;display:grid;gap:.42em}
+.tf-d{padding-left:6%;min-width:0;display:grid;gap:.36em}
 .tf-n{font-weight:800;font-size:1.5em;line-height:1.08;letter-spacing:.01em;text-transform:uppercase;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tf-c{font-weight:700;font-size:1.12em;line-height:1.1;letter-spacing:.03em;text-transform:uppercase;color:var(--ft);margin-top:-.15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tf-c{font-weight:700;font-size:1.06em;line-height:1.12;letter-spacing:.02em;text-transform:uppercase;color:var(--ft);margin-top:-.15em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tf-r{width:22%;height:.3em;min-height:2px;border-radius:1px;background:var(--fa);margin:.25em 0 .35em}
 .tf-f{display:flex;align-items:center;gap:.7em;min-width:0}
 .tf-f i{flex:none;width:1.9em;height:1.9em;border-radius:50%;background:var(--fp);color:var(--fi);display:grid;place-items:center}
 .tf-f svg{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.tf-f span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.tf-f span{min-width:0;font-weight:500;line-height:1.15;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tf-p{position:absolute;left:0;right:0;bottom:0;height:5.2%;background:var(--fp)}
 .tf-p::before{content:"";position:absolute;left:0;bottom:0;width:13%;height:250%;background:var(--fa);clip-path:polygon(0 0,100% 100%,0 100%)}
 .tf-p::after{content:"";position:absolute;left:8%;top:0;width:6%;height:100%;background:#fff;clip-path:polygon(0 0,100% 100%,0 100%)}
@@ -582,6 +585,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
     <div class="f-prop">
       <b>Para qué es este formulario</b>
       <p>Con este formulario reunimos la información para elaborar su tarjeta profesional Altoke. Usted indica sus datos, sube su foto y elige sus colores. Con eso la diseñamos y se la entregamos lista para usar.</p>
+      <p class="f-pre" id="preAviso" hidden></p>
     </div>
     <p class="ante">Tarjeta profesional</p>
     <h1>Los datos de su tarjeta</h1>
@@ -722,6 +726,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
         <input type="file" id="logo" accept="image/*,.pdf,.svg,.ai,.eps">
       </label>
       <p class="nom-arch" id="nomlogo"></p>
+    <p class="pista" id="preLogo" hidden></p>
     </div>
     <div class="campo color" data-col="col1">
       <span class="lab" id="lc1">Color principal <span class="op">(opcional)</span></span>
@@ -891,11 +896,25 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
   var DEST='https://script.google.com/macros/s/AKfycbyZzyHuhKuPBWMjrp43rK0RqtCuKPfK8cAv0Eg7Htb6INyfGwoN60F2uOuE-Tyo7_8/exec', VERSION='2026-12-16'; // DEST: dirección que recibe los envíos. Vacía = solo WhatsApp
   var campos=['nombre','cargo','org','ciudad','cel','wa','correo','web','dir','accion','msg','listaTit','listaIt','col1','col2','obs','firma'];
   var secs=d.getElementById('secciones');
+  // Formatos institucionales: se activan con ?u=<clave> en la dirección y solo si la persona aún no ha escrito nada.
+  var PRESETS={
+    lasalle:{
+      aviso:'Este formulario viene preparado para la Universidad de La Salle. La institución, el sitio web, la dirección y los colores ya están diligenciados, y las secciones «Programa» y «Perfil académico» ya están creadas. Usted completa sus datos y pega los enlaces.',
+      logo:'No necesita subir el logo: usamos el institucional de la Universidad de La Salle.',
+      cargo:'Decano de la Facultad de…',
+    ej:{cargo:'Decano de Facultad',correo:'sucorreo@lasalle.edu.co',lista:{t:'Áreas de trabajo',i:['Docencia','Investigación','Gestión académica']}},
+      c:{org:'Universidad de La Salle',ciudad:'Bogotá',web:'lasalle.edu.co',dir:'Carrera 5 #59A-44, Bogotá, Colombia',col1:'#003379',col2:'#FFC20E'},
+      color:['#003379','Azul institucional'],
+      s:[{prog:true,e:[{n:'Información de la carrera',p:'Dirección de la página oficial del programa'},{n:'Plan de estudios',p:'Dirección del plan de estudios (PDF)'}]},
+         {t:'Perfil académico',e:[{n:'CvLAC',p:'Dirección de su CvLAC en Minciencias'},{n:'ORCID',p:'https://orcid.org/0000-…'}]}]
+    }
+  };
+  var PRE=null; try{ PRE=PRESETS[(new URLSearchParams(location.search).get('u')||'').toLowerCase()]||null; }catch(e){}
 
   function nuevaSeccion(datos){
     var i=secs.children.length+1, b=d.createElement('div'); b.className='bloque';
     var fil='';
-    var ej=['Plan de estudios','Hoja de vida','Catálogo de servicios'];
+    var ej=PRE?['Información de la carrera','Plan de estudios','Otro enlace (opcional)']:['Plan de estudios','Hoja de vida','Catálogo de servicios'];
     for(var k=0;k<3;k++){
       fil+='<div class="enlace">'
         +'<div><label>Nombre del enlace '+(k+1)+'</label><input type="text" class="e-nom" placeholder="'+ej[k]+'"></div>'
@@ -910,11 +929,22 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
     if(datos){
       b.querySelector('.s-tit').value=datos.t||'';
       var ns=b.querySelectorAll('.e-nom'), us=b.querySelectorAll('.e-url');
-      (datos.e||[]).forEach(function(x,j){ if(ns[j]){ns[j].value=x.n||'';us[j].value=x.u||'';} });
+      (datos.e||[]).forEach(function(x,j){ if(ns[j]){ns[j].value=x.n||'';us[j].value=x.u||''; if(x.p) us[j].placeholder=x.p;} });
+      if(datos.prog){
+        var st=b.querySelector('.s-tit'), caja=st.parentNode; caja.hidden=true;
+        var pc=d.createElement('div'); pc.className='prog-c';
+        pc.innerHTML='<div><label>Nivel</label><select class="p-niv"><option>Programa de pregrado</option><option>Especialización</option><option>Maestría</option><option>Doctorado</option></select></div>'
+          +'<div><label>Nombre del programa</label><input type="text" class="p-nom" placeholder="Negocios y Relaciones Internacionales"></div>'
+          +'<div class="ancho"><label>Duración, modalidad y sede</label><input type="text" class="p-det" placeholder="9 semestres · Presencial · Sede Chapinero"></div>';
+        caja.parentNode.insertBefore(pc,caja.nextSibling);
+        var armar=function(){ var n=pc.querySelector('.p-nom').value.trim(), dt=pc.querySelector('.p-det').value.trim(); st.value=pc.querySelector('.p-niv').value+(n?' · '+n:'')+(dt?' ('+dt+')':''); };
+        pc.addEventListener('input',armar); pc.addEventListener('change',armar); armar();
+        b.querySelector('.enc-b b').dataset.fijo='Programa';
+      }
     }
     return b;
   }
-  function renumerar(){ [].forEach.call(secs.children,function(b,i){ b.querySelector('.enc-b b').textContent='Sección '+(i+1); }); }
+  function renumerar(){ [].forEach.call(secs.children,function(b,i){ var e=b.querySelector('.enc-b b'); e.textContent='Sección '+(i+1)+(e.dataset.fijo?' · '+e.dataset.fijo:''); }); }
   d.getElementById('masSeccion').addEventListener('click',function(){ nuevaSeccion().querySelector('.s-tit').focus(); });
 
   function leerSecciones(){
@@ -1103,6 +1133,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
     col1:[['#0E1A2B','Azul noche'],['#1E3A8A','Azul rey'],['#0369A1','Azul cielo'],['#0F766E','Verde azulado'],['#166534','Verde'],['#7F1D1D','Vino tinto'],['#B91C1C','Rojo'],['#C2410C','Naranja'],['#6D28D9','Morado'],['#BE185D','Magenta'],['#374151','Gris grafito'],['#111111','Negro']],
     col2:[['#C2A36B','Dorado'],['#FFC20E','Amarillo'],['#F59E0B','Ámbar'],['#FB923C','Naranja claro'],['#EF4444','Rojo'],['#F472B6','Rosa'],['#A78BFA','Lila'],['#38BDF8','Celeste'],['#5CE6FF','Cian'],['#34D399','Verde menta'],['#D1D5DB','Plata'],['#FFFFFF','Blanco']]
   };
+  if(PRE&&PRE.color) PAL.col1.unshift(PRE.color);
   function nomColor(id){
     var h=hexDe(v(id)); if(!h) return '';
     var m=PAL[id].filter(function(x){ return x[0].toLowerCase()===h.toLowerCase(); })[0];
@@ -1148,8 +1179,18 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
       if(o.c.accion) d.getElementById('accion').dataset.tocado='1';
       ['col1','col2'].forEach(function(id){ d.getElementById(id).value=hexDe(d.getElementById(id).value)||''; });
     }
+    if(PRE){
+      d.getElementById('preAviso').textContent=PRE.aviso; d.getElementById('preAviso').hidden=false;
+      d.getElementById('preLogo').textContent=PRE.logo; d.getElementById('preLogo').hidden=false;
+      if(PRE.cargo) d.getElementById('cargo').placeholder=PRE.cargo;
+      if(PRE.ej){ Object.keys(PRE.ej).forEach(function(k){ EJ[k]=PRE.ej[k]; });
+        if(PRE.ej.lista){ d.getElementById('listaTit').placeholder=PRE.ej.lista.t; d.getElementById('listaIt').placeholder=PRE.ej.lista.i.join('\n'); } }
+      if(!o) Object.keys(PRE.c).forEach(function(id){ d.getElementById(id).value=PRE.c[id]; });
+    }
     pintarPaleta('col1'); pintarPaleta('col2');
-    if(o&&o.s&&o.s.length) o.s.forEach(function(s){ nuevaSeccion(s); }); else nuevaSeccion();
+    if(o&&o.s&&o.s.length) o.s.forEach(function(s){ nuevaSeccion(s); });
+    else if(PRE&&!o){ PRE.s.forEach(function(s){ nuevaSeccion(s); }); renumerar(); }
+    else nuevaSeccion();
   }
 
   f.addEventListener('input',function(){ guardar(); pintar(); });
