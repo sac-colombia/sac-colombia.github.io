@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Los datos de su página · Altoke</title>
-<meta name="description" content="Formulario para indicar los datos, la foto y los enlaces que debe mostrar la página de su tarjeta Altoke.">
+<title>Los datos de su tarjeta · Altoke</title>
+<meta name="description" content="Formulario para indicar los datos, la foto y los enlaces que debe mostrar su tarjeta profesional Altoke.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F2F3F7">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwRjEyMTQiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMkIzRkYyIiBzdHJva2Utd2lkdGg9IjYiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI3LjUiIGZpbGw9IiNmZmYiLz48L3N2Zz4K" type="image/svg+xml">
@@ -277,7 +277,7 @@ h3{font:560 23px/1.15 var(--serif);letter-spacing:-.01em}
 </head>
 <body>
 <style>
-/* Formulario de solicitud de página — tokens de Altoke */
+/* Formulario de solicitud de tarjeta profesional — tokens de Altoke */
 .f-wrap{--f-gap:16px;--campo:18px;--cols:minmax(0,1fr) clamp(312px,30vw,340px);--gcol:44px}
 .f-cab{border-bottom:1px solid var(--linea);background:var(--blanco)}
 .f-cab .w{display:flex;align-items:center;gap:14px;min-height:64px}
@@ -286,6 +286,9 @@ h3{font:560 23px/1.15 var(--serif);letter-spacing:-.01em}
 .f-hero{padding:38px 0 6px}
 .f-hero .ante{margin:0}
 .f-hero h1{font:560 clamp(32px,6.4vw,46px)/1.05 var(--serif);letter-spacing:-.025em;margin-top:14px;text-wrap:balance}
+.f-prop{border-left:3px solid var(--senal);padding:2px 0 2px 16px;margin:0 0 26px;max-width:36em}
+.f-prop b{display:block;font:600 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--senal-osc);margin-bottom:9px}
+.f-prop p{font-size:16px;line-height:1.5;color:var(--tinta2)}
 .f-intro{margin-top:14px;max-width:34em;color:var(--tinta2);font-size:17.5px;line-height:1.5}
 .f-ayuda{margin-top:24px;background:var(--senal-suave);border-radius:var(--r);padding:20px 22px}
 .f-ayuda b{display:block;font:600 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--senal-osc);margin-bottom:10px}
@@ -326,6 +329,32 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
 .casilla{display:flex;gap:13px;align-items:flex-start;padding:15px 0}
 .casilla:first-child{padding-top:0}
 .casilla+.casilla{border-top:1px solid var(--linea)}
+.lab{display:block;font-weight:600;font-size:15.5px;margin-bottom:6px}
+.lab .op{font-weight:400;color:var(--tenue)}
+.paleta{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.sw{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(15,18,20,.18);background:var(--c);cursor:pointer;padding:0;-webkit-appearance:none;appearance:none;transition:transform .15s}
+.sw:hover{transform:scale(1.06)}
+.sw:focus-visible,.sw.otro:focus-within{outline:none;box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--senal)}
+.sw[aria-checked=true]{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--tinta)}
+.sw[aria-checked=true]::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:8px;margin:-7px 0 0 -7px;border-left:2.6px solid var(--k,#fff);border-bottom:2.6px solid var(--k,#fff);transform:rotate(-45deg)}
+.sw.otro{display:grid;place-items:center;background:conic-gradient(#f43f5e,#f59e0b,#eab308,#22c55e,#06b6d4,#3b82f6,#8b5cf6,#ec4899,#f43f5e);overflow:hidden}
+.sw.otro::before{content:"+";font:700 22px/1 var(--sans);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.sw.otro.on{background:var(--c)}
+.sw.otro.on::before{content:none}
+.sw.otro input{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;border:0;opacity:0;cursor:pointer}
+.col-nom{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:14px;line-height:1.4;color:var(--tenue);margin-top:10px;min-height:22px}
+.col-nom b{color:var(--tinta);font-weight:600}
+.col-nom button{border:0;background:none;padding:0;color:var(--tenue);font:500 14px/1.4 var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.col-nom button:hover{color:#B42318}
+.muestra-c{border:1px solid var(--linea);border-radius:14px;overflow:hidden;max-width:340px;background:#fff}
+.muestra-c .mc-b{height:54px;background:var(--mp,#0E1A2B);border-bottom:4px solid var(--ma,#C2A36B);color:var(--mt,#fff);display:grid;place-items:center;padding:0 14px;font:600 11.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-align:center;overflow:hidden;transition:background .2s,border-color .2s}
+.muestra-c .mc-c{padding:14px 16px 16px;display:grid;gap:10px}
+.muestra-c .mc-n{font:700 17px/1.2 var(--serif);color:#141E2B}
+.muestra-c .mc-g{font:600 10.5px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mp,#0E1A2B);margin-top:-6px}
+.muestra-c .mc-r{width:38px;height:4px;border-radius:2px;background:var(--ma,#C2A36B)}
+.muestra-c .mc-k{height:40px;border-radius:10px;background:var(--mp,#0E1A2B);color:var(--mt,#fff);display:grid;place-items:center;font:600 14px/1 var(--sans);transition:background .2s}
+.muestra-c.clara .mc-g{color:#141E2B}
+.muestra-t{font-size:13.5px;color:var(--tenue);margin:0 0 8px}
 .casilla input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--senal)}
 .casilla label{margin:1px 0 0;font-weight:400;font-size:15.5px;line-height:1.45}
 .casilla label b{font-weight:650}
@@ -387,7 +416,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
 .resumen pre{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:16px;font:400 13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--tinta2);max-height:360px;overflow:auto}
 .borrar{background:none;border:0;color:var(--tenue);text-decoration:underline;text-underline-offset:3px;font:500 14px/1 var(--sans);cursor:pointer;padding:10px 0}
 .borrar:hover{color:#B42318}
-/* modelo de la página */
+/* modelo de la tarjeta */
 .col-mod{order:-1;min-width:0}
 .modelo{background:#fff;border:1px solid var(--linea);border-radius:var(--r);margin-top:var(--f-gap);overflow:hidden}
 @media(min-width:920px){
@@ -410,7 +439,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
 .tag{position:absolute;right:6px;top:6px;z-index:4;width:19px;height:19px;border-radius:50%;background:var(--senal);color:#fff;font:700 10.5px/19px var(--sans);font-style:normal;text-align:center;box-shadow:0 0 0 2.5px #fff;transition:transform .2s,box-shadow .2s}
 .tag.on{transform:scale(1.26);box-shadow:0 0 0 2.5px #fff,0 0 0 6px rgba(43,63,242,.3)}
 .banda-m .tag{right:auto;left:6px}
-.banda-m{height:68px;background:var(--tinta);display:flex;justify-content:center;padding:14px 30px 0;transition:background .25s}
+.banda-m{height:68px;background:var(--tinta);display:flex;justify-content:center;padding:14px 30px 0;transition:background .25s,border-color .25s;border-bottom:3px solid transparent}
 .banda-m span{color:#fff;font:600 10.5px/1.15 var(--sans);letter-spacing:.17em;text-transform:uppercase;opacity:.92;text-align:center;overflow-wrap:anywhere;max-height:2.3em;overflow:hidden}
 .foto-m{height:0}
 .foto-m span{position:absolute;left:50%;top:-31px;width:62px;height:62px;margin-left:-31px;border-radius:50%;background:var(--papel);border:3px solid #fff;display:grid;place-items:center;color:var(--tenue);font-size:9px;overflow:hidden;z-index:2}
@@ -457,7 +486,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
 .pv-pie .btn-e{flex:1;min-width:0;padding-inline:12px;white-space:nowrap;font-size:15.5px}
 .pv-pie .btn-e.p{flex:2.2}
 @media(min-width:560px){.pv-pie{justify-content:center}.pv-pie .btn-e{flex:0 1 200px}.pv-pie .btn-e.p{flex:0 1 300px}}
-/* la página tal como se abrirá */
+/* la tarjeta tal como se abrirá */
 .pv-pag{--pp:#0E1A2B;--pa:#C2A36B;--pt:#fff;max-width:440px;margin:0 auto;background:#fff;color:#16202E;font:400 16px/1.45 var(--sans)}
 @media(min-width:560px){.pv-pag{border-radius:18px;overflow:hidden;min-height:0;box-shadow:0 24px 60px -24px #000}}
 .pv-banda{height:150px;background:var(--pp);border-bottom:4px solid var(--pa);display:flex;align-items:flex-start;justify-content:center;padding:26px 20px 0;color:var(--pt);text-align:center}
@@ -522,16 +551,20 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
 <main id="contenido" class="f-wrap">
 <section class="f-hero"><div class="w">
   <div class="f-tit">
+    <div class="f-prop">
+      <b>Para qué es este formulario</b>
+      <p>Con este formulario reunimos la información para elaborar su tarjeta profesional Altoke. Usted indica sus datos, sube su foto y elige sus colores. Con eso la diseñamos y se la entregamos lista para usar.</p>
+    </div>
     <p class="ante">Tarjeta profesional</p>
-    <h1>Los datos de su página</h1>
-    <p class="f-intro">Cuando alguien acerque el celular a su tarjeta, se abrirá una página con su información. Aquí nos dice qué quiere que aparezca en ella. Toma unos cinco minutos.</p>
+    <h1>Los datos de su tarjeta</h1>
+    <p class="f-intro">Cuando alguien acerque el celular a su tarjeta, verá en pantalla su tarjeta profesional: su contacto, su foto y sus enlaces. Aquí nos dice qué quiere que aparezca. Toma unos cinco minutos.</p>
   </div>
   <div class="f-ayuda">
     <b>Tenga a la mano</b>
     <ul>
       <li>Una foto suya, de frente y con buena luz.</li>
       <li>Sus datos de contacto: celular, correo y, si aplica, sitio web y dirección.</li>
-      <li>El logo de su empresa o institución, si la página debe llevarlo.</li>
+      <li>El logo de su empresa o institución, si la tarjeta debe llevarlo.</li>
     </ul>
   </div>
 </div></section>
@@ -540,7 +573,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
 <form id="f" novalidate>
 
   <section class="paso" data-n="1" role="group" aria-labelledby="p1">
-    <div class="paso-cab"><i class="num" aria-hidden="true">1</i><div><h2 id="p1">Quién aparece</h2><p>Así se verá en el encabezado de la página.</p></div></div>
+    <div class="paso-cab"><i class="num" aria-hidden="true">1</i><div><h2 id="p1">Quién aparece</h2><p>Así se verá en el encabezado de su tarjeta profesional.</p></div></div>
     <div class="campo">
       <label for="nombre">Nombre completo <span class="req">*</span></label>
       <p class="pista">Tal como quiere que se lea. Si usa un título (Dr., Mg.), escríbalo aquí.</p>
@@ -624,13 +657,13 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
     </div>
     <div class="campo">
       <label for="msg">Mensaje del WhatsApp <span class="op">(opcional)</span></label>
-      <p class="pista">El texto que ya viene escrito cuando alguien le escribe desde su página.</p>
+      <p class="pista">El texto que ya viene escrito cuando alguien le escribe desde su tarjeta profesional.</p>
       <input type="text" id="msg" name="Mensaje del botón" placeholder="Hola, quisiera agendar una cita.">
     </div>
   </section>
 
   <section class="paso" data-n="5" role="group" aria-labelledby="p5">
-    <div class="paso-cab"><i class="num" aria-hidden="true">5</i><div><h2 id="p5">Secciones de enlaces</h2><p>Opcional. Lo que quiere que su página abra además del contacto.</p></div></div>
+    <div class="paso-cab"><i class="num" aria-hidden="true">5</i><div><h2 id="p5">Secciones de enlaces</h2><p>Opcional. Lo que quiere que su tarjeta profesional muestre además del contacto.</p></div></div>
     <p class="pista">Por ejemplo: «Programa» con la información de la carrera y el plan de estudios, o «Perfil académico» con el CvLAC y el ORCID. Cada sección agrupa sus enlaces bajo un título.</p>
     <div id="secciones"></div>
     <button type="button" class="mas" id="masSeccion">
@@ -653,7 +686,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
   </section>
 
   <section class="paso" data-n="7" role="group" aria-labelledby="p7">
-    <div class="paso-cab"><i class="num" aria-hidden="true">7</i><div><h2 id="p7">Su marca</h2><p>Opcional. Si la página debe llevar la identidad de su empresa o institución.</p></div></div>
+    <div class="paso-cab"><i class="num" aria-hidden="true">7</i><div><h2 id="p7">Su marca</h2><p>Opcional. Si su tarjeta profesional debe llevar la identidad de su empresa o institución.</p></div></div>
     <div class="campo">
       <label class="archivo" for="logo">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 9l5-5 5 5M12 4v12"/></svg>
@@ -662,29 +695,49 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
       </label>
       <p class="nom-arch" id="nomlogo"></p>
     </div>
-    <div class="dos-col">
-      <div class="campo">
-        <label for="col1">Color principal <span class="op">(opcional)</span></label>
-        <input type="text" id="col1" name="Color principal" placeholder="Azul #003379">
-      </div>
-      <div class="campo">
-        <label for="col2">Color secundario <span class="op">(opcional)</span></label>
-        <input type="text" id="col2" name="Color secundario" placeholder="Amarillo #FFC20E">
+    <div class="campo color" data-col="col1">
+      <span class="lab" id="lc1">Color principal <span class="op">(opcional)</span></span>
+      <p class="pista">Es el color de la franja superior y de los botones. Elija uno y verá el cambio de inmediato.</p>
+      <div class="paleta" role="radiogroup" aria-labelledby="lc1"></div>
+      <p class="col-nom" aria-live="polite"></p>
+      <input type="hidden" id="col1" name="Color principal">
+    </div>
+    <div class="campo color" data-col="col2">
+      <span class="lab" id="lc2">Color secundario <span class="op">(opcional)</span></span>
+      <p class="pista">Es el color de las líneas y los detalles.</p>
+      <div class="paleta" role="radiogroup" aria-labelledby="lc2"></div>
+      <p class="col-nom" aria-live="polite"></p>
+      <input type="hidden" id="col2" name="Color secundario">
+    </div>
+    <div>
+      <p class="muestra-t">Así se ven sus colores:</p>
+      <div class="muestra-c" id="muestraC" aria-hidden="true">
+        <div class="mc-b" id="mcOrg">Su empresa</div>
+        <div class="mc-c"><span class="mc-n" id="mcNom">Su nombre</span><span class="mc-g" id="mcCar">Su cargo</span><span class="mc-r"></span><span class="mc-k">Guardar contacto</span></div>
       </div>
     </div>
   </section>
 
   <section class="paso" data-n="8" role="group" aria-labelledby="p8">
-    <div class="paso-cab"><i class="num" aria-hidden="true">8</i><div><h2 id="p8">Autorizaciones</h2><p>Necesarias para poder elaborar su página.</p></div></div>
+    <div class="paso-cab"><i class="num" aria-hidden="true">8</i><div><h2 id="p8">Observaciones</h2><p>Opcional. Algo que quiera en su tarjeta profesional y que este formulario no contemple.</p></div></div>
+    <div class="campo">
+      <label for="obs">Sus observaciones</label>
+      <p class="pista">Por ejemplo: otro botón, un texto de presentación, un segundo idioma o una indicación sobre el diseño.</p>
+      <textarea id="obs" name="Observaciones" maxlength="1500" rows="4"></textarea>
+    </div>
+  </section>
+
+  <section class="paso" data-n="9" role="group" aria-labelledby="p9">
+    <div class="paso-cab"><i class="num" aria-hidden="true">9</i><div><h2 id="p9">Autorizaciones</h2><p>Necesarias para poder elaborar su tarjeta profesional.</p></div></div>
     <div class="casillas">
       <div class="casilla">
         <input type="checkbox" id="a1" required>
-        <label for="a1"><b>Autorizo el tratamiento de mis datos personales</b> para elaborar mi tarjeta y mi página de contacto.
+        <label for="a1"><b>Autorizo el tratamiento de mis datos personales</b> para elaborar mi tarjeta profesional, que se publica en una dirección de internet a la que se llega al acercar un celular a la tarjeta.
           <small>Responsable: Strategic Academic Consulting S.A.S., NIT 901.942.640-4. Puede conocer, actualizar, rectificar o suprimir sus datos escribiendo al WhatsApp 310 385 8307. Ley 1581 de 2012.<span id="txtA1"></span></small></label>
       </div>
       <div class="casilla">
         <input type="checkbox" id="a2" required>
-        <label for="a2"><b>Autorizo el uso de mi fotografía</b> en mi página de contacto y, si corresponde, en mi tarjeta.</label>
+        <label for="a2"><b>Autorizo el uso de mi fotografía</b> en mi tarjeta profesional, en su versión digital y, si corresponde, en la impresa.</label>
       </div>
       <div class="casilla">
         <input type="checkbox" id="a3" required>
@@ -693,7 +746,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
       </div>
       <div class="casilla">
         <input type="checkbox" id="a4">
-        <label for="a4">Autorizo que mi tarjeta y mi página se muestren como ejemplo del trabajo de Altoke.
+        <label for="a4">Autorizo que mi tarjeta profesional se muestre como ejemplo del trabajo de Altoke.
           <small>Opcional. Puede dejarlo sin marcar y su tarjeta no se publica en ninguna parte.</small></label>
       </div>
     </div>
@@ -705,11 +758,11 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
 
   <div class="envio"><div class="caja-e">
     <h2>Ver cómo queda y enviar</h2>
-    <p id="txtEnvio">Primero le mostramos su página armada con sus datos. Si está bien, la envía por WhatsApp desde ahí.</p>
+    <p id="txtEnvio">Primero le mostramos su tarjeta profesional armada con sus datos. Si está bien, la envía por WhatsApp desde ahí.</p>
     <div class="acc-e">
       <button type="submit" class="btn-e p">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-        Ver cómo queda mi página
+        Ver cómo queda mi tarjeta
       </button>
       <button type="button" class="btn-e s" id="copiar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
@@ -736,7 +789,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
 
 <aside class="col-mod">
  <details class="modelo" id="mod" open>
-  <summary><b>Así se verá su página</b><span class="chip">Ejemplo</span></summary>
+  <summary><b>Así se verá su tarjeta</b><span class="chip">Ejemplo</span></summary>
   <div class="mod-cuerpo">
    <p class="mod-nota">Los datos que ve son de ejemplo y se reemplazan por los suyos a medida que escribe. <b>El número azul indica de qué punto del formulario sale cada parte.</b></p>
    <div class="cel-m"><div class="pant-m" id="pant">
@@ -761,12 +814,12 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
 
 <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvTit">
   <div class="pv-barra">
-    <div><b id="pvTit">Así quedará su página</b><small id="pvSub">Es lo que se abre al acercar el celular a su tarjeta.</small></div>
+    <div><b id="pvTit">Así quedará su tarjeta profesional</b><small id="pvSub">Es lo que verá quien acerque el celular a su tarjeta.</small></div>
     <button type="button" class="pv-x" id="pvCerrar">Cerrar</button>
   </div>
   <div class="pv-scroll" id="pvScroll">
     <div class="pv-pag" id="pvPag"></div>
-    <p class="pv-nota" id="pvNota">Vista de muestra armada con sus datos. La página definitiva conserva este diseño; ajustamos el recorte de la foto y el logo.</p>
+    <p class="pv-nota" id="pvNota">Vista de muestra armada con sus datos. La tarjeta definitiva conserva este diseño; ajustamos el recorte de la foto y el logo.</p>
   </div>
   <div class="pv-ok" id="pvOk" hidden><div>
     <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>
@@ -786,15 +839,15 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
 </div>
 
 <div class="pie-f"><div class="w">
-  <p>Sus datos se usan únicamente para elaborar su tarjeta y su página. <span id="txtPie">Nada de lo que escribe aquí se guarda en internet: el formulario arma un mensaje y lo envía por WhatsApp desde su propio celular.</span> Responsable del tratamiento: Strategic Academic Consulting S.A.S., NIT 901.942.640-4. Si quiere la política de tratamiento de datos completa, pídala al WhatsApp 310 385 8307.</p>
+  <p>Sus datos se usan únicamente para elaborar su tarjeta profesional. <span id="txtPie">Nada de lo que escribe aquí se guarda en internet: el formulario arma un mensaje y lo envía por WhatsApp desde su propio celular.</span> Responsable del tratamiento: Strategic Academic Consulting S.A.S., NIT 901.942.640-4. Si quiere la política de tratamiento de datos completa, pídala al WhatsApp 310 385 8307.</p>
 </div></div>
 </main>
 
 <script>
 (function(){
   var d=document, f=d.getElementById('f'), LL='Altoke-formulario';
-  var DEST='https://script.google.com/macros/s/AKfycbyZzyHuhKuPBWMjrp43rK0RqtCuKPfK8cAv0Eg7Htb6INyfGwoN60F2uOuE-Tyo7_8/exec', VERSION='2026-12-13'; // DEST: dirección que recibe los envíos. Vacía = solo WhatsApp
-  var campos=['nombre','cargo','org','ciudad','cel','wa','correo','web','dir','accion','msg','listaTit','listaIt','col1','col2','firma'];
+  var DEST='https://script.google.com/macros/s/AKfycbyZzyHuhKuPBWMjrp43rK0RqtCuKPfK8cAv0Eg7Htb6INyfGwoN60F2uOuE-Tyo7_8/exec', VERSION='2026-12-16'; // DEST: dirección que recibe los envíos. Vacía = solo WhatsApp
+  var campos=['nombre','cargo','org','ciudad','cel','wa','correo','web','dir','accion','msg','listaTit','listaIt','col1','col2','obs','firma'];
   var secs=d.getElementById('secciones');
 
   function nuevaSeccion(datos){
@@ -835,7 +888,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
   function texto(){
     var L=[], nn=0, N=function(t){ nn++; L.push(''); L.push(nn+'. '+t); };
     var hoy=new Date().toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'});
-    L.push('SOLICITUD DE PÁGINA · Altoke');
+    L.push('SOLICITUD DE TARJETA PROFESIONAL · Altoke');
     N('PERSONA');
     L.push('Nombre: '+v('nombre'));
     L.push('Cargo: '+v('cargo'));
@@ -867,9 +920,10 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
     if(logo||v('col1')||v('col2')){
       N('MARCA');
       if(logo) L.push('Logo: '+logo.name+' (se adjunta en el chat)');
-      if(v('col1')) L.push('Color principal: '+v('col1'));
-      if(v('col2')) L.push('Color secundario: '+v('col2'));
+      if(v('col1')) L.push('Color principal: '+nomColor('col1'));
+      if(v('col2')) L.push('Color secundario: '+nomColor('col2'));
     }
+    if(v('obs')){ N('OBSERVACIONES'); L.push(v('obs')); }
     N('AUTORIZACIONES');
     L.push('Tratamiento de datos personales: '+(d.getElementById('a1').checked?'Sí':'No'));
     L.push('Uso de la fotografía: '+(d.getElementById('a2').checked?'Sí':'No'));
@@ -881,7 +935,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
     return L.join('\n');
   }
 
-  // ---- modelo de la página ----
+  // ---- modelo de la tarjeta ----
   var EJ={nombre:'Santiago Jiménez',cargo:'Socio',org:'Bufete Altoke',
     cel:'+57 310 385 8307',correo:'santiago@suempresa.com',web:'www.suempresa.com',dir:'Calle 10 #43-25, Bogotá',
     accion:'Agendar una cita',marca:'Su logo',
@@ -901,8 +955,15 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
     var mk=d.getElementById('m-marca'), ba=d.getElementById('m-banda');
     mk.textContent = v('org') || EJ.marca;
     mk.classList.toggle('ej-b', !v('org'));
-    var hex=(v('col1').match(/#[0-9a-fA-F]{3,8}/)||[])[0];
-    ba.style.background = hex || '';
+    var c1=hexDe(v('col1')), c2=hexDe(v('col2')), bp=pant.querySelector('.btn-m.p');
+    ba.style.background = c1 || ''; ba.style.borderBottomColor = c2 || 'transparent';
+    mk.style.color = c1 ? (claro(c1)?'#141E2B':'#fff') : '';
+    bp.style.background = c1 || ''; bp.style.color = c1 ? (claro(c1)?'#141E2B':'#fff') : '';
+    // muestra de colores junto a la paleta
+    var mc=d.getElementById('muestraC'), mp=c1||'#0E1A2B';
+    mc.style.setProperty('--mp',mp); mc.style.setProperty('--ma',c2||'#C2A36B'); mc.style.setProperty('--mt',claro(mp)?'#141E2B':'#fff');
+    mc.classList.toggle('clara',claro(mp));
+    d.getElementById('mcOrg').textContent=v('org')||'Su empresa'; d.getElementById('mcNom').textContent=v('nombre')||'Su nombre'; d.getElementById('mcCar').textContent=v('cargo')||'Su cargo';
     // botón adicional
     var ac=d.getElementById('m-accion'), sel=v('accion');
     var elegido = d.getElementById('accion').dataset.tocado === '1';
@@ -967,6 +1028,47 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
       localStorage.setItem(LL,JSON.stringify(o));
     }catch(e){}
   }
+  // ---- paleta de colores: se elige con un clic y se aplica de inmediato ----
+  var PAL={
+    col1:[['#0E1A2B','Azul noche'],['#1E3A8A','Azul rey'],['#0369A1','Azul cielo'],['#0F766E','Verde azulado'],['#166534','Verde'],['#7F1D1D','Vino tinto'],['#B91C1C','Rojo'],['#C2410C','Naranja'],['#6D28D9','Morado'],['#BE185D','Magenta'],['#374151','Gris grafito'],['#111111','Negro']],
+    col2:[['#C2A36B','Dorado'],['#FFC20E','Amarillo'],['#F59E0B','Ámbar'],['#FB923C','Naranja claro'],['#EF4444','Rojo'],['#F472B6','Rosa'],['#A78BFA','Lila'],['#38BDF8','Celeste'],['#5CE6FF','Cian'],['#34D399','Verde menta'],['#D1D5DB','Plata'],['#FFFFFF','Blanco']]
+  };
+  function nomColor(id){
+    var h=hexDe(v(id)); if(!h) return '';
+    var m=PAL[id].filter(function(x){ return x[0].toLowerCase()===h.toLowerCase(); })[0];
+    return (m?m[1]:'Color personalizado')+' '+h.toUpperCase();
+  }
+  function pintarPaleta(id){
+    var caja=d.querySelector('.color[data-col="'+id+'"]'), h=hexDe(v(id)), enLista=false;
+    [].forEach.call(caja.querySelectorAll('button.sw'),function(b){
+      var si=!!h&&b.dataset.hex.toLowerCase()===h.toLowerCase(); if(si) enLista=true;
+      b.setAttribute('aria-checked',si?'true':'false');
+    });
+    var otro=caja.querySelector('.sw.otro'), propio=!!h&&!enLista;
+    otro.classList.toggle('on',propio); otro.setAttribute('aria-checked',propio?'true':'false');
+    otro.style.setProperty('--c',propio?h:''); otro.style.setProperty('--k',propio&&claro(h)?'#141E2B':'#fff');
+    if(propio) otro.querySelector('input').value=h;
+    var n=caja.querySelector('.col-nom');
+    n.innerHTML = h ? 'Elegido: <b>'+esc(nomColor(id).replace(/ #[0-9A-F]{6}$/,''))+'</b><button type="button">Quitar</button>' : 'Sin elegir: se usa el color del diseño base.';
+    var q=n.querySelector('button'); if(q) q.addEventListener('click',function(){ elegir(id,''); });
+  }
+  function elegir(id,hex){ d.getElementById(id).value=hex||''; pintarPaleta(id); guardar(); pintar(); }
+  ['col1','col2'].forEach(function(id){
+    var caja=d.querySelector('.color[data-col="'+id+'"]'), pal=caja.querySelector('.paleta');
+    PAL[id].forEach(function(c){
+      var b=d.createElement('button'); b.type='button'; b.className='sw'; b.dataset.hex=c[0];
+      b.setAttribute('role','radio'); b.setAttribute('aria-checked','false'); b.setAttribute('aria-label',c[1]); b.title=c[1];
+      b.style.setProperty('--c',c[0]); b.style.setProperty('--k',claro(c[0])?'#141E2B':'#fff');
+      b.addEventListener('click',function(){ elegir(id,c[0]); });
+      pal.appendChild(b);
+    });
+    var o=d.createElement('label'); o.className='sw otro'; o.title='Otro color'; o.setAttribute('role','radio'); o.setAttribute('aria-checked','false');
+    var inp=d.createElement('input'); inp.type='color'; inp.setAttribute('aria-label','Otro color'); inp.value=PAL[id][0][0];
+    inp.addEventListener('input',function(ev){ ev.stopPropagation(); elegir(id,inp.value); });
+    inp.addEventListener('change',function(ev){ ev.stopPropagation(); elegir(id,inp.value); });
+    o.appendChild(inp); pal.appendChild(o);
+  });
+
   function recuperar(){
     var o=null;
     try{ o=JSON.parse(localStorage.getItem(LL)||'null'); }catch(e){}
@@ -974,7 +1076,9 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
       campos.forEach(function(id){ var el=d.getElementById(id); if(el&&o.c[id]) el.value=o.c[id]; });
       ['a1','a2','a3','a4'].forEach(function(id){ d.getElementById(id).checked=!!o.c[id]; });
       if(o.c.accion) d.getElementById('accion').dataset.tocado='1';
+      ['col1','col2'].forEach(function(id){ d.getElementById(id).value=hexDe(d.getElementById(id).value)||''; });
     }
+    pintarPaleta('col1'); pintarPaleta('col2');
     if(o&&o.s&&o.s.length) o.s.forEach(function(s){ nuevaSeccion(s); }); else nuevaSeccion();
   }
 
@@ -992,9 +1096,9 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
   };
   d.getElementById('nomfoto').textContent=TXT.nomfoto; d.getElementById('nomlogo').textContent=TXT.nomlogo;
   if(DEST){
-    d.getElementById('txtEnvio').textContent='Primero le mostramos su página armada con sus datos. Si está bien, la envía desde ahí con un solo toque.';
+    d.getElementById('txtEnvio').textContent='Primero le mostramos su tarjeta profesional armada con sus datos. Si está bien, la envía desde ahí con un solo clic.';
     d.getElementById('txtAviso').textContent='Su foto y su logo se envían junto con sus datos. No tiene que adjuntar nada más.';
-    d.getElementById('txtPie').textContent='Al enviar, sus datos, su foto y su logo se guardan en una carpeta privada de Google Drive de Altoke, a la que solo accede el equipo que elabora su página.';
+    d.getElementById('txtPie').textContent='Al enviar, sus datos, su foto y su logo se guardan en una carpeta privada de Google Drive de Altoke, a la que solo accede el equipo que elabora su tarjeta profesional.';
     d.getElementById('txtA1').textContent=' Sus datos y su foto se almacenan en Google Drive, servicio de Google LLC, que puede alojarlos en servidores fuera de Colombia.';
     d.getElementById('pvEnviarTxt').textContent='Enviar mis datos';
   }
@@ -1037,7 +1141,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
     return false;
   }
 
-  // ---- vista final: la página armada en este mismo navegador, sin servidor ----
+  // ---- vista final: la tarjeta armada en este mismo navegador, sin servidor ----
   var ICO={
     contacto:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
     cita:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -1096,8 +1200,8 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
     d.getElementById('pvCorregir').hidden=false; d.getElementById('pvWa').hidden=true; estado('');
     d.getElementById('pvEnviar').disabled=false;
     d.getElementById('pvEnviarTxt').textContent=DEST?'Enviar mis datos':'Enviar por WhatsApp';
-    d.getElementById('pvTit').textContent='Así quedará su página'; d.getElementById('pvSub').hidden=false; d.getElementById('pvPie').classList.remove('fallo');
-    d.getElementById('pvNota').textContent=(DEST&&!IMG.foto?'Aún no ha elegido su foto: toque Corregir y súbala en el punto 2. ':'')+NOTA;
+    d.getElementById('pvTit').textContent='Así quedará su tarjeta profesional'; d.getElementById('pvSub').hidden=false; d.getElementById('pvPie').classList.remove('fallo');
+    d.getElementById('pvNota').textContent=(DEST&&!IMG.foto?'Aún no ha elegido su foto: haga clic en Corregir y súbala en el punto 2. ':'')+NOTA+(v('obs')?' Sus observaciones se envían junto con sus datos.':'');
     pv.hidden=false; d.documentElement.classList.add('sin-scroll');
     d.getElementById('pvScroll').scrollTop=0; d.getElementById('pvCerrar').focus();
   }
@@ -1137,6 +1241,13 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
     var o={v:1,id:UID,version:VERSION,trampa:d.getElementById('f_extra').value,datos:{},secciones:leerSecciones(),texto:texto(),foto:null,logo:null}, avisos=[];
     campos.forEach(function(id){ o.datos[id]=v(id); });
     ['a1','a2','a3','a4'].forEach(function(id){ o.datos[id]=d.getElementById(id).checked; });
+    o.datos.col1=nomColor('col1'); o.datos.col2=nomColor('col2');
+    // las observaciones viajan también como un bloque aparte, para que queden en el documento de la solicitud
+    var ob=v('obs').replace(/\s*\n+\s*/g,' / ');
+    if(ob){
+      var tr=[]; for(var i=0;i<ob.length&&tr.length<6;i+=380) tr.push({n:'Observación'+(ob.length>380?' '+(tr.length+1):''),u:ob.slice(i,i+380)});
+      o.secciones=[{t:'OBSERVACIONES DEL CLIENTE',e:tr,obs:true}].concat(o.secciones);
+    }
     var pasos=[];
     if(IMG.foto) pasos.push(reducir(IMG.foto,1600,'image/jpeg',.88).then(function(u){ o.foto=partes(u); }));
     var lg=d.getElementById('logo').files[0];
@@ -1158,7 +1269,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
   }
   function listo(avisos,r){
     enviando=false; UID=nuevoId();
-    var t='Con esto elaboramos su página. Si hace falta algo más, le escribimos al celular que nos dejó.';
+    var t='Con esto elaboramos su tarjeta profesional. Si hace falta algo más, le escribimos al celular que nos dejó.';
     if(r&&r.foto===false) t+=' No recibimos foto: puede enviarla después por WhatsApp al 310 385 8307.';
     if(avisos.length) t+=' '+avisos.join(' ');
     d.getElementById('pvOkTxt').textContent=t;
@@ -1178,7 +1289,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
         .then(function(r){
           clearTimeout(t);
           if(r&&r.ok) return listo(p.avisos,r);
-          var porque={faltan:'Faltan datos obligatorios. Toque Cerrar, complete el formulario e intente de nuevo.',
+          var porque={faltan:'Faltan datos obligatorios. Haga clic en Cerrar, complete el formulario e intente de nuevo.',
             tamano:'Los archivos pesan demasiado. Elija una foto o un logo más livianos, o envíe por WhatsApp.',
             limite:'En este momento hay muchos envíos. Intente en unos minutos o envíe por WhatsApp.'};
           fallo(porque[r&&r.error]||'No se pudo guardar el envío. Intente de nuevo o envíe por WhatsApp.');
