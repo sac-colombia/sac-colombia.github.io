@@ -374,7 +374,6 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
 .tf-p{position:absolute;left:0;right:0;bottom:0;height:5.2%;background:var(--fp)}
 .tf-p::before{content:"";position:absolute;left:0;bottom:0;width:13%;height:250%;background:var(--fa);clip-path:polygon(0 0,100% 100%,0 100%)}
 .tf-p::after{content:"";position:absolute;left:8%;top:0;width:6%;height:100%;background:#fff;clip-path:polygon(0 0,100% 100%,0 100%)}
-.tf .tf-ej{opacity:.55}
 .tf-nota{font-size:12.5px;line-height:1.45;color:var(--tenue);margin:10px 0 0}
 /* pestañas de la muestra: celular o tarjeta física */
 .mod-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--papel);border-radius:999px;padding:4px;margin:0 0 16px}
@@ -499,8 +498,8 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
 .dato-m span{min-width:0}
 .ej{color:var(--tenue)!important;font-style:italic}
 .ej-b{opacity:.6}
-.bloq-m.ej-b{opacity:1}
-.bloq-m.ej-b>:not(.tag){opacity:.6}
+.bloq-m.ej-b,.dato-m.ej-b{opacity:1}
+.bloq-m.ej-b .fila-m,.bloq-m.ej-b .it-m,.dato-m.ej-b b{color:var(--tenue);font-style:italic}
 @media(prefers-reduced-motion:reduce){.tag,.banda-m{transition:none}}
 .sin-scroll{overflow:hidden}
 .pv{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#1B2026}
@@ -746,6 +745,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
       </div>
       <p class="muestra-t">Y así su tarjeta física:</p>
       <div class="tf-caja" aria-hidden="true"><div class="tf" data-tf></div></div>
+      <p class="tf-nota" data-tf-ej>Los datos que ve son de ejemplo. Se reemplazan por los suyos a medida que escribe.</p>
     </div>
   </section>
 
@@ -1072,11 +1072,11 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
       +'<div class="tf-d"><b class="tf-n">'+esc(g('nombre',EJ.nombre)||'Su nombre')+'</b><span class="tf-c">'+esc(g('cargo',EJ.cargo)||'Su cargo')+'</span><i class="tf-r"></i>'
       +filas.map(function(f){ return '<div class="tf-f"><i>'+svg(f[0])+'</i><span>'+esc(f[1])+'</span></div>'; }).join('')
       +'</div><i class="tf-p"></i>';
+    [].forEach.call(d.querySelectorAll('[data-tf-ej]'),function(n){ n.hidden=!vacio; });
     [].forEach.call(d.querySelectorAll('[data-tf]'),function(t){
       t.innerHTML=H; t.classList.toggle('tf-vacia',vacio);
       t.style.setProperty('--fp',fp); t.style.setProperty('--fa',fa);
       t.style.setProperty('--ft',claro(fp)?'#141E2B':fp); t.style.setProperty('--fi',claro(fp)&&claro(fa)?'#141E2B':fa);
-      var dd=t.querySelector('.tf-d'), ll=t.querySelector('.tf-l'); if(vacio){ dd.classList.add('tf-ej'); ll.classList.add('tf-ej'); }
     });
   }
   // pestañas de la muestra
