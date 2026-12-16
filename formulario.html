@@ -909,7 +909,9 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#B42318;backgr
          {t:'Perfil académico',e:[{n:'CvLAC',p:'Dirección de su CvLAC en Minciencias'},{n:'ORCID',p:'https://orcid.org/0000-…'}]}]
     }
   };
-  var PRE=null; try{ PRE=PRESETS[(new URLSearchParams(location.search).get('u')||'').toLowerCase()]||null; }catch(e){}
+  var PRE=null, PREK=''; try{ PREK=(new URLSearchParams(location.search).get('u')||'').toLowerCase(); PRE=PRESETS[PREK]||null; }catch(e){}
+  // cada formato institucional guarda su propio borrador: lo guardado en el enlace general no lo pisa
+  if(PRE) LL+='-'+PREK;
 
   function nuevaSeccion(datos){
     var i=secs.children.length+1, b=d.createElement('div'); b.className='bloque';
