@@ -2,10 +2,11 @@ BEGIN:VCARD
 VERSION:3.0
 N:Barreto Vargas;Paula Andrea;;;
 FN:Paula Andrea Barreto Vargas
-ORG:B&G Construcciones
-TITLE:Directora Comercial · Altos del Refugio
+ORG:Avanza Property
+TITLE:Directora Comercial · Cerro Alto
 TEL;TYPE=CELL,VOICE:+573223020354
-ADR;TYPE=WORK:;;Calle 9 #26D-268;La Mesa;Cundinamarca;;Colombia
+EMAIL;TYPE=WORK:comercial@avanzaconstrucciones.com
+ADR;TYPE=WORK:;;Diagonal 4 #5-150;La Mesa;Cundinamarca;;Colombia
 URL:https://sac-colombia.github.io/byg/paula-barreto/
-NOTE:Altos del Refugio. Sala de ventas: Calle 9 #26D-268\, La Mesa\, Cundinamarca.
+NOTE:Cerro Alto. Sala de negocios: Diagonal 4 #5-150\, Parque Tequendama\, La Mesa\, Cundinamarca.
 END:VCARD
