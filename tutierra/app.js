@@ -120,9 +120,9 @@
   // opciones de municipio y precio
   (function () {
     var c = {}, ord = [];
-    I.forEach(function (r) { if (!c[r.ci]) { c[r.ci] = 0; ord.push(r.ci); } });
+    I.forEach(function (r) { if (ord.indexOf(r.ci) < 0) ord.push(r.ci); });   // cada municipio una sola vez
     ord.forEach(function (m) { c[m] = I.filter(function (r) { return r.ci === m || r.z === m; }).length; });
-    ord.sort(function (a, b) { return c[b] - c[a]; });
+    ord.sort(function (a, b) { return c[b] - c[a] || a.localeCompare(b, 'es'); });
     elM.innerHTML = '<option value="">Todos los municipios</option>' + ord.map(function (m) { return '<option value="' + esc(m) + '">' + esc(m) + ' (' + c[m] + ')</option>'; }).join('');
     elP.innerHTML = RANGOS.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('');
   })();
@@ -190,8 +190,9 @@
       '<p class="precio">' + plata(r.p) + '</p>' + (r.pa ? '<p class="zona">Arriendo: ' + plata(r.pa) + '</p>' : '') +
       '<h2 id="fi-t">' + esc(r.ti) + '</h2><p class="zona">' + ic('map-pin') + esc(lugar(r)) + ', Cundinamarca</p>' +
       '<div class="rej">' + rej(r) + '</div>' +
-      (r.v ? '<div class="sec" id="fi-v"><h3>Video del inmueble</h3><button type="button" class="video" data-v="' + r.v + '" aria-label="Reproducir video"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/' + r.v + '/hqdefault.jpg"><span class="pl">' + ic('play') + '</span></button></div>' : '') +
-      (r.d ? '<div class="sec"><h3>Descripción</h3><div class="desc' + (largo ? ' corta' : '') + '" id="fi-d">' + esc(r.d) + '</div>' + (largo ? '<button type="button" class="lmas" id="fi-dm">Leer la descripción completa ' + ic('chevron-down') + '</button>' : '') + '</div>' : '') +
+      (r.v ? '<div class="sec" id="fi-v"><h3>Video del inmueble</h3><button type="button" class="video" data-v="' + r.v + '" aria-label="Reproducir video"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/' + r.v + '/hqdefault.jpg"><span class="pl">' + ic('play') + '</span></button>' +
+        '<a class="btn linea chico" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + r.v + '"><svg class="lg" style="color:#f00" aria-hidden="true"><use href="#l-youtube"/></svg>Ver este video en YouTube' + ic('arrow-up-right') + '</a></div>' : '') +
+      (r.d ?'<div class="sec"><h3>Descripción</h3><div class="desc' + (largo ? ' corta' : '') + '" id="fi-d">' + esc(r.d) + '</div>' + (largo ? '<button type="button" class="lmas" id="fi-dm">Leer la descripción completa ' + ic('chevron-down') + '</button>' : '') + '</div>' : '') +
       (r.xi ? '<div class="sec"><h3>Por dentro</h3>' + lista(r.xi) + '</div>' : '') +
       (r.xe ? '<div class="sec"><h3>Por fuera y alrededores</h3>' + lista(r.xe) + '</div>' : '') +
       '<div class="sec"><h3>Más de este inmueble</h3><div class="links">' +
