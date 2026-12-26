@@ -856,7 +856,7 @@ var ses=SS&&lee(SS,PRE+'_s'); if(!ses){ses=azar(8); if(SS)guarda(SS,PRE+'_s',ses
 var ref=(SEG.ref||'TP')+'-'+ses.slice(0,4);   /* código que une el mensaje con lo que la persona miró */
 var visita=1;
 if(LS){visita=(+lee(LS,PRE+'_n')||0); if(!(SS&&lee(SS,PRE+'_c'))){visita++; guarda(LS,PRE+'_n',String(visita)); if(SS)guarda(SS,PRE+'_c','1')} if(visita<1)visita=1}
-var origen={t:'tarjeta',c:'compartido',w:'whatsapp'}[q.get('o')||'']||'directo';
+var origen={t:'tarjeta',q:'qr',c:'compartido',w:'whatsapp'}[q.get('o')||'']||'directo';
 var reg=[],cola=[],t0=Date.now();
 try{var prev=SS&&lee(SS,PRE+'_reg'); if(prev)reg=JSON.parse(prev)||[]}catch(e){reg=[]}
 function ev(n,d){
@@ -880,7 +880,7 @@ doc.addEventListener('visibilitychange',function(){
   else{t0=Date.now()}
 });
 window.addEventListener('pagehide',enviar);
-setInterval(enviar,15000);
+setInterval(enviar,2000);   /* cada 2 s envía lo que haya: el tablero lo muestra casi al instante. Si no hay nada nuevo, no envía. */
 doc.addEventListener('click',function(e){
   var el=e.target.closest?e.target.closest('[data-ev]'):null;
   if(el)ev(el.getAttribute('data-ev'),el.getAttribute('data-evd')||'');
