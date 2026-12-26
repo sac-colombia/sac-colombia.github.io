@@ -11,15 +11,20 @@
   var norm = function (s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
   var TIPO = { casa: ['Casa', 'casas', 'house'], lote: ['Lote', 'lotes', 'land-plot'], apartamento: ['Apartamento', 'apartamentos', 'building-2'], finca: ['Finca', 'fincas', 'trees'] };
   var ORDEN_T = ['casa', 'lote', 'apartamento', 'finca'];
+  var tp = function (r) { return TIPO[r.t] || [r.tn || 'Inmueble', 'inmuebles', 'building-2']; };   // tipo que no es de los cuatro: llega con su nombre en tn
   var RANGOS = [['', 'Cualquier precio'], ['0-300', 'Hasta $300 millones'], ['300-600', '$300 a $600 millones'], ['600-1000', '$600 a $1.000 millones'], ['1000-1500', '$1.000 a $1.500 millones'], ['1500-', 'Más de $1.500 millones']];
   var byId = {};
   I.forEach(function (r) {
     byId[r.id] = r;
-    r._k = norm([r.ti, r.z, r.ci, r.id, r.et, TIPO[r.t][0], (r.xi || []).join(' '), (r.xe || []).join(' '), r.d].join(' '));
+    r._k = norm([r.ti, r.z, r.ci, r.id, r.et, tp(r)[0], (r.xi || []).join(' '), (r.xe || []).join(' '), r.d].join(' '));
   });
   var lugar = function (r) { return (r.z && r.z !== r.ci ? r.z + ', ' : '') + r.ci; };
   var enlace = function (r) { return C.web + '/' + r.u + '/' + r.id; };
   var wa = function (t) { return 'https://wa.me/' + C.wa + '?text=' + encodeURIComponent(t); };
+  var soloVenta = I.every(function (r) { return r.p; });
+  var precioTxt = function (r) { return r.p ? plata(r.p) : (r.pa ? plata(r.pa) + ' en arriendo' : 'Precio a consultar'); };
+  var precioHtml = function (r) { return r.p ? plata(r.p) + (r.pa ? '<small>o arriendo ' + plata(r.pa) + '</small>' : '') : (r.pa ? plata(r.pa) + '<small>en arriendo</small>' : 'Precio a consultar'); };
+  var negocio = function (r) { return r.p ? ' en venta' : (r.pa ? ' en arriendo' : ''); };
 
   /* ---------- fotos: servicio de imágenes de la página de Tu Tierra ---------- */
   var EDI = { c: [640, 480, 'cover', 66], m: [1280, 1280, 'inside', 78] };
@@ -51,11 +56,11 @@
     return a.map(function (x) { return '<span title="' + x[2] + '">' + ic(x[0]) + '<span class="sr">' + x[2] + ': </span>' + esc(x[1]) + '</span>'; }).join('');
   }
   function tarj(r, lazy) {
-    var t = TIPO[r.t];
+    var t = tp(r);
     return '<a class="inm" href="#i=' + r.id + '" data-id="' + r.id + '"><div class="foto"><img ' + (lazy ? 'loading="lazy" ' : '') + 'decoding="async" width="640" height="480" alt="' + esc(t[0] + ' en ' + lugar(r)) + '" src="' + foto(r, 0, 'c') + '" data-d="' + directa(r, 0) + '">' +
       '<div class="et"><span>' + ic(t[2]) + t[0] + '</span>' + (r.et ? '<span class="n">' + esc(r.et) + '</span>' : '') + (r.est && r.est !== 'Usado' ? '<span>' + esc(r.est) + '</span>' : '') + '</div>' +
       '<div class="cnt">' + (r.v ? '<span>' + ic('play') + 'Video</span>' : '') + '<span>' + ic('images') + r.f.length + '</span></div></div>' +
-      '<div class="cu"><p class="precio">' + plata(r.p) + (r.pa ? '<small>o arriendo ' + plata(r.pa) + '</small>' : '') + '</p><h3>' + esc(r.ti) + '</h3><p class="zona">' + ic('map-pin') + esc(lugar(r)) + '</p><div class="datos">' + cortos(r) + '</div></div></a>';
+      '<div class="cu"><p class="precio">' + precioHtml(r) + '</p><h3>' + esc(r.ti) + '</h3><p class="zona">' + ic('map-pin') + esc(lugar(r)) + '</p><div class="datos">' + cortos(r) + '</div></div></a>';
   }
 
   /* ---------- filtros ---------- */
@@ -64,17 +69,18 @@
   S.n = PASO;
   var elL = $('#lista'), elMas = $('#mas'), elRes = $('#res-t'), elT = $('#tipos'), elM = $('#f-m'), elP = $('#f-p'), elQ = $('#f-q'), elO = $('#f-o'), elX = $('#f-x'), elDW = $('#dest-w');
   function pasa(r, sinTipo) {
-    if (!sinTipo && S.t && r.t !== S.t) return false;
+    if (!sinTipo && S.t && (S.t === 'otro' ? !!TIPO[r.t] : r.t !== S.t)) return false;
     if (S.m && r.ci !== S.m && r.z !== S.m) return false;
-    if (S.p) { var a = S.p.split('-'), lo = +a[0] * 1e6, hi = a[1] ? +a[1] * 1e6 : Infinity; if (r.p > hi || (lo && r.p <= lo)) return false; }
+    if (S.p) { var a = S.p.split('-'), lo = +a[0] * 1e6, hi = a[1] ? +a[1] * 1e6 : Infinity; if (!r.p || r.p > hi || (lo && r.p <= lo)) return false; }
     if (S.q) { var w = norm(S.q).split(/\s+/); for (var i = 0; i < w.length; i++) if (w[i] && r._k.indexOf(w[i]) < 0) return false; }
     return true;
   }
   function ordena(a) {
     var o = S.o;
     return a.slice().sort(function (x, y) {
-      if (o === 'pmin') return x.p - y.p || x.o - y.o;
-      if (o === 'pmax') return y.p - x.p || x.o - y.o;
+      var px = x.p || x.pa || 0, py = y.p || y.pa || 0;
+      if (o === 'pmin') return px - py || x.o - y.o;
+      if (o === 'pmax') return py - px || x.o - y.o;
       if (o === 'area') return (Math.max(y.at || 0, y.ac || 0) - Math.max(x.at || 0, x.ac || 0)) || x.o - y.o;
       return x.o - y.o;
     });
@@ -87,11 +93,13 @@
       var n = base.filter(function (r) { return r.t === t; }).length;
       h += '<button type="button" class="chip" data-t="' + t + '" aria-pressed="' + (S.t === t) + '"' + (n ? '' : ' disabled style="opacity:.45"') + '>' + ic(TIPO[t][2]) + TIPO[t][0] + 's <small>' + n + '</small></button>';
     });
+    var no = base.filter(function (r) { return !TIPO[r.t]; }).length;
+    if (no) h += '<button type="button" class="chip" data-t="otro" aria-pressed="' + (S.t === 'otro') + '">' + ic('building-2') + 'Otros <small>' + no + '</small></button>';
     elT.innerHTML = h;
   }
   function resumen(n) {
-    var que = S.t ? (n === 1 ? TIPO[S.t][0].toLowerCase() : TIPO[S.t][1]) : (n === 1 ? 'inmueble' : 'inmuebles');
-    var t = '<b>' + n + ' ' + que + '</b>' + (S.m ? ' en ' + esc(S.m) : ' en venta');
+    var que = S.t && TIPO[S.t] ? (n === 1 ? TIPO[S.t][0].toLowerCase() : TIPO[S.t][1]) : (n === 1 ? 'inmueble' : 'inmuebles');
+    var t = '<b>' + n + ' ' + que + '</b>' + (S.m ? ' en ' + esc(S.m) : (soloVenta ? ' en venta' : ''));
     if (S.p) t += ' · ' + RANGOS.filter(function (x) { return x[0] === S.p; })[0][1].toLowerCase();
     if (S.q) t += ' · «' + esc(S.q) + '»';
     if (activos()) t += ' <button type="button" data-limpia>Quitar filtros</button>';
@@ -112,7 +120,7 @@
     resumen(L.length); chips();
     elM.parentNode.classList.toggle('on', !!S.m); elP.parentNode.classList.toggle('on', !!S.p);
     elX.hidden = !S.q;
-    elDW.hidden = activos() || S.o !== 'rec';
+    elDW.hidden = !hayDest || activos() || S.o !== 'rec';
   }
   function cambia() { S.n = PASO; pinta(); }
   function limpia() { S.t = S.m = S.p = S.q = ''; elM.value = elP.value = elQ.value = ''; cambia(); }
@@ -136,11 +144,22 @@
   D.addEventListener('click', function (e) { if (e.target.closest('[data-limpia]')) limpia(); });
 
   // destacados y videos
+  var hayDest = I.some(function (r) { return r.dz != null; });
   $('#dest').innerHTML = I.filter(function (r) { return r.dz != null; }).sort(function (a, b) { return a.dz - b.dz; }).map(function (r) { return tarj(r, true); }).join('');
   $('#vids').innerHTML = I.filter(function (r) { return r.v; }).slice(0, 14).map(function (r) {
     return '<a class="vid" href="#i=' + r.id + '" data-id="' + r.id + '" data-video="1"><div class="foto"><img loading="lazy" decoding="async" width="480" height="360" alt="" src="https://i.ytimg.com/vi/' + r.v + '/hqdefault.jpg"><span class="pl">' + ic('play') + '</span></div><p>' + esc(r.ti) + '</p></a>';
   }).join('');
   pinta();
+  (function () {
+    var N = I.length, nv = I.filter(function (r) { return r.v; }).length, pon = function (s, t) { var e = $(s); if (e) e.textContent = t; };
+    pon('#n-puerta', N + (soloVenta ? ' en venta: ' : ' inmuebles: ') + 'casas, lotes, fincas y apartamentos');
+    pon('#n-intro', 'Los ' + N + ' inmuebles que Tu Tierra tiene publicados, con fotos, ficha y ubicación.');
+    if (!soloVenta) pon('#n-kicker', 'Inmuebles en venta y arriendo');
+    if (nv) pon('#n-videos', nv === 1 ? 'Un inmueble tiene video. Tócalo para ver su ficha completa.' : nv + ' inmuebles tienen video. Toca uno para ver su ficha completa.');
+    else $('#videos').hidden = true;
+    var en = '<a href="' + C.web + '" target="_blank" rel="noopener">' + esc(C.webTxt) + '</a>';
+    $('#n-fecha').innerHTML = TT.meta.auto ? 'El catálogo se actualiza solo desde ' + en + '; última revisión: ' + esc(C.fechaTxt) + '.' : 'El catálogo se tomó de ' + en + ' el ' + esc(C.fechaTxt) + '.';
+  })();
 
   /* ---------- tiras de fotos (ficha y visor) ---------- */
   function Tira(el, num, ant, sig) {
@@ -184,10 +203,10 @@
     var r = byId[id]; if (!r) return false;
     if (espera) { pend = { id: id, op: op }; return true; }
     op = op || {}; F = r;
-    var t = TIPO[r.t], largo = r.d && (r.d.length > 520 || r.d.split('\n').length > 9);
+    var t = tp(r), largo = r.d && (r.d.length > 520 || r.d.split('\n').length > 9);
     $('#fi-in').innerHTML =
-      '<div class="pills"><span>' + t[0] + ' en venta</span>' + (r.est ? '<span>' + esc(r.est) + '</span>' : '') + (r.et ? '<span class="n">' + esc(r.et) + '</span>' : '') + (r.pa ? '<span class="n">También en arriendo</span>' : '') + '</div>' +
-      '<p class="precio">' + plata(r.p) + '</p>' + (r.pa ? '<p class="zona">Arriendo: ' + plata(r.pa) + '</p>' : '') +
+      '<div class="pills"><span>' + esc(t[0]) + negocio(r) + '</span>' + (r.est ? '<span>' + esc(r.est) + '</span>' : '') + (r.et ? '<span class="n">' + esc(r.et) + '</span>' : '') + (r.p && r.pa ? '<span class="n">También en arriendo</span>' : '') + '</div>' +
+      '<p class="precio">' + (r.p ? plata(r.p) : (r.pa ? plata(r.pa) + '<small>en arriendo</small>' : 'Precio a consultar')) + '</p>' + (r.p && r.pa ? '<p class="zona">Arriendo: ' + plata(r.pa) + '</p>' : '') +
       '<h2 id="fi-t">' + esc(r.ti) + '</h2><p class="zona">' + ic('map-pin') + esc(lugar(r)) + ', Cundinamarca</p>' +
       '<div class="rej">' + rej(r) + '</div>' +
       (r.v ? '<div class="sec" id="fi-v"><h3>Video del inmueble</h3><button type="button" class="video" data-v="' + r.v + '" aria-label="Reproducir video"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/' + r.v + '/hqdefault.jpg"><span class="pl">' + ic('play') + '</span></button>' +
@@ -200,7 +219,7 @@
       '<a target="_blank" rel="noopener" href="' + enlace(r) + '">' + ic('globe') + 'Ver la ficha en ' + C.webTxt + ic('arrow-up-right') + '</a>' +
       '<a target="_blank" rel="noopener" href="' + C.web + '/get-pdf/' + r.id + '">' + ic('file-down') + 'Descargar la ficha en PDF' + ic('arrow-up-right') + '</a></div></div>' +
       '<p class="cod">Código ' + r.id + ' · Datos de ' + C.webTxt + ' al ' + C.fechaTxt + '.<br>Confirma precio y disponibilidad con Tu Tierra.</p>';
-    $('#fi-wa').href = wa('Hola, Yadira. Me interesa este inmueble de Tu Tierra:\n' + r.ti + '\nCódigo ' + r.id + ' · ' + plata(r.p) + '\n' + enlace(r));
+    $('#fi-wa').href = wa('Hola, Yadira. Me interesa este inmueble de Tu Tierra:\n' + r.ti + '\nCódigo ' + r.id + ' · ' + precioTxt(r) + '\n' + enlace(r));
     fi.hidden = false; void fi.offsetWidth; fi.classList.add('on'); H.classList.add('lock');
     tF.pon(r, 0);
     var cu = innerWidth >= 1024 ? $('#fi-in') : $('#fi-cu'); cu.scrollTop = 0;
@@ -268,7 +287,7 @@
   }
   var base = function () { return C.url || location.href.split('#')[0]; };
   $('#compartir').addEventListener('click', function () { comparte('Yadira Varón · Tu Tierra Inmobiliaria La Mesa', 'Tarjeta de Yadira Varón, Tu Tierra Inmobiliaria La Mesa: inmuebles en venta y contacto directo.', base()); });
-  $('#fi-sh').addEventListener('click', function () { if (F) comparte(F.ti, F.ti + ' · ' + plata(F.p) + ' · Tu Tierra Inmobiliaria', base() + '#i=' + F.id); });
+  $('#fi-sh').addEventListener('click', function () { if (F) comparte(F.ti, F.ti + ' · ' + precioTxt(F) + ' · Tu Tierra Inmobiliaria', base() + '#i=' + F.id); });
 
   /* ---------- publicar inmueble ---------- */
   $('#f-vende').addEventListener('submit', function (e) {
@@ -298,6 +317,14 @@
   } else { barra.classList.add('on'); }
 
   /* ---------- enlace directo a un inmueble ---------- */
+  // portada: lleva a la ficha del inmueble de la foto, mientras siga publicado
+  (function () {
+    var b = $('#hero-ver'), r = C.portada && byId[C.portada];
+    if (!b || !r) return;
+    b.hidden = false; b.href = '#i=' + r.id; b.setAttribute('aria-label', 'Ver ' + r.ti);
+    if (r.et) b.firstChild.nodeValue = 'Ver ' + r.et + ' ';
+    b.addEventListener('click', function (e) { e.preventDefault(); abre(r.id); });
+  })();
   var m0 = /^#i=(\d+)/.exec(location.hash);
   if (m0 && byId[m0[1]]) { hist('replaceState', { i: m0[1], raiz: 1 }, location.hash); abre(m0[1], { pop: 1 }); }
   window.TTcard = { abre: abre, cierra: cierra, S: S };
