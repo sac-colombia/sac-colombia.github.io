@@ -5,7 +5,7 @@
   function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
   d.documentElement.classList.remove('sinjs');
   var quieto = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var URL_TARJETA = (w.SAC && w.SAC.url) || '';
+  var SAC = w.SAC || {};
 
   /* ---------- Aviso breve ---------- */
   var aviso = $('#aviso'), tAviso;
@@ -14,7 +14,7 @@
     clearTimeout(tAviso); tAviso = setTimeout(function () { aviso.classList.remove('ver'); }, 2200);
   }
 
-  /* ---------- Seguimiento de demostración: solo en memoria, no envía nada ---------- */
+  /* ---------- Dashboard de demostración: solo en memoria, no envía nada ---------- */
   var ORIGENES = { t: 'Toque de la tarjeta', q: 'Código QR', c: 'Enlace compartido', w: 'WhatsApp' };
   var o = '';
   try { o = (new URLSearchParams(w.location.search).get('o') || '').toLowerCase(); } catch (e) {}
@@ -40,7 +40,7 @@
     kBarra.style.width = Math.round(nVistas / totalSec * 100) + '%';
   }
   pintaSec();
-  anotar('Abre la tarjeta · ' + origen, o === 't' ? 'nfc' : (o === 'q' ? 'qr-code' : 'link'), false);
+  anotar('Abre la tarjeta: ' + origen, o === 't' ? 'nfc' : (o === 'q' ? 'qr-code' : 'link'), false);
   setInterval(function () { kT.textContent = reloj(); }, 1000);
 
   if ('IntersectionObserver' in w) {
@@ -66,37 +66,6 @@
     });
   });
 
-  /* ---------- Unidades de negocio ---------- */
-  var tabs = $('.tabs'), bts = $$('[role=tab]', tabs);
-  function unidad(u, mover) {
-    if (u !== 'consultoria' && u !== 'martech') return;
-    tabs.setAttribute('data-u', u);
-    bts.forEach(function (b) {
-      var si = b.getAttribute('data-u') === u;
-      b.setAttribute('aria-selected', si ? 'true' : 'false'); b.tabIndex = si ? 0 : -1;
-      var p = d.getElementById(b.getAttribute('aria-controls')); p.hidden = !si;
-    });
-    if (mover) {
-      try { history.replaceState(null, '', '#' + u); } catch (e) {}
-      var y = tabs.getBoundingClientRect().top;
-      if (y < 60 || y > w.innerHeight * 0.6) w.scrollTo({ top: w.pageYOffset + y - 84, behavior: quieto ? 'auto' : 'smooth' });
-    }
-  }
-  bts.forEach(function (b, i) {
-    b.addEventListener('click', function () {
-      unidad(b.getAttribute('data-u'), true);
-      anotar('Abre la unidad «' + b.querySelector('b').textContent + '»', 'mouse-pointer-click', true);
-    });
-    b.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var n = bts[(i + 1) % 2]; n.focus(); n.click(); e.preventDefault(); }
-    });
-  });
-  function porHash() {
-    var h = (w.location.hash || '').replace('#', '');
-    if (h === 'martech' || h === 'consultoria') { unidad(h, false); setTimeout(function () { $('#unidades').scrollIntoView(); }, 60); }
-  }
-  w.addEventListener('hashchange', porHash); porHash();
-
   /* ---------- Barras fijas ---------- */
   var barra = $('#barra'), abajo = $('#abajo'), acc = $('#acc');
   function fijas(ver) {
@@ -111,7 +80,7 @@
     }, { threshold: 0 }).observe(acc);
   }
 
-  /* ---------- Aparición al desplazar ---------- */
+  /* ---------- Aparición al desplazar y conteo de cifras ---------- */
   var revs = $$('.rev');
   if ('IntersectionObserver' in w && !quieto) {
     var obsRev = new IntersectionObserver(function (es) {
@@ -120,33 +89,40 @@
         e.target.classList.add('in'); obsRev.unobserve(e.target);
         var b = e.target.querySelector('b[data-n]'); if (b) contar(b);
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
     revs.forEach(function (r) { obsRev.observe(r); });
   } else { revs.forEach(function (r) { r.classList.add('in'); }); }
   function contar(b) {
-    var fin = +b.getAttribute('data-n'), pre = b.getAttribute('data-pre') || '', suf = b.getAttribute('data-suf') || '', i0 = performance.now();
-    (function paso(t) {
-      var k = Math.min(1, (t - i0) / 1100), v = Math.round(fin * (1 - Math.pow(1 - k, 3)));
-      b.textContent = pre + v + suf; if (k < 1) requestAnimationFrame(paso);
-    })(i0);
+    var fin = +b.getAttribute('data-n'), pre = b.getAttribute('data-pre') || '', suf = b.getAttribute('data-suf') || '', i0 = null;
+    function paso(t) {
+      if (i0 === null) i0 = t;
+      /* k siempre entre 0 y 1: el valor nunca sale del rango, aunque el reloj del navegador se atrase */
+      var k = Math.max(0, Math.min(1, (t - i0) / 1100)), v = Math.round(fin * (1 - Math.pow(1 - k, 3)));
+      b.textContent = pre + v + suf;
+      if (k < 1) requestAnimationFrame(paso);
+    }
+    requestAnimationFrame(paso);
   }
 
   /* ---------- Tarjeta física en 3D ---------- */
-  var t3d = $('#t3d');
+  var t3d = $('#t3d'), t3dBt = $('#t3d-bt');
   if (t3d) {
-    var girar = function () { t3d.classList.toggle('vuelta'); t3d.setAttribute('aria-pressed', t3d.classList.contains('vuelta')); };
+    var girar = function () {
+      var v = t3d.classList.toggle('vuelta'); t3d.setAttribute('aria-pressed', v ? 'true' : 'false');
+      if (t3dBt) t3dBt.querySelector('span').textContent = v ? 'Ver el frente' : 'Ver el reverso';
+    };
     t3d.addEventListener('click', girar);
     t3d.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t3d.click(); } });
+    if (t3dBt) t3dBt.addEventListener('click', function () { t3d.click(); });
     if (!quieto) {
       t3d.addEventListener('pointermove', function (e) {
         var r = t3d.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        t3d.style.setProperty('--ry', (x * 22).toFixed(1) + 'deg'); t3d.style.setProperty('--rx', (-y * 16).toFixed(1) + 'deg');
-        t3d.style.setProperty('--bx', (100 - (x + .5) * 100).toFixed(0) + '%');
+        t3d.style.setProperty('--ry', (x * 18).toFixed(1) + 'deg'); t3d.style.setProperty('--rx', (-y * 12).toFixed(1) + 'deg');
         $('.giro', t3d).style.transitionDuration = '.12s';
       });
       t3d.addEventListener('pointerleave', function () {
         $('.giro', t3d).style.transitionDuration = '';
-        t3d.style.setProperty('--ry', '0deg'); t3d.style.setProperty('--rx', '0deg'); t3d.style.setProperty('--bx', '120%');
+        t3d.style.setProperty('--ry', '0deg'); t3d.style.setProperty('--rx', '0deg');
       });
     }
   }
@@ -155,7 +131,7 @@
   var velo = $('#velo'), hoja = $('#hoja'), antes = null;
   function enlace() {
     if (/^https?:/.test(w.location.protocol)) return w.location.origin + w.location.pathname;
-    return URL_TARJETA;
+    return SAC.url || '';
   }
   function abrir() {
     antes = d.activeElement; $('#hoja-url').textContent = enlace().replace(/^https?:\/\//, '');
@@ -179,57 +155,8 @@
   }
   $('#hoja-copia').addEventListener('click', copiar);
   $('#hoja-comp').addEventListener('click', function () {
-    var datos = { title: 'Alba Yaneth Varón Torres, PhD · SAC Colombia', text: 'Tarjeta profesional de Alba Yaneth Varón Torres, Gerente General de SAC Colombia', url: enlace() };
+    var datos = { title: SAC.titulo || d.title, text: SAC.texto || '', url: enlace() };
     if (navigator.share) navigator.share(datos).catch(function () {}); else copiar();
   });
   $$('a[download]').forEach(function (a) { a.addEventListener('click', function () { avisar('Contacto listo para guardar'); }); });
-
-  /* ---------- Red de fondo: mapa de coocurrencia ---------- */
-  var cv = $('#red');
-  if (cv && cv.getContext) {
-    var cx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, nodos = [], activo = true, enVista = true, raf = 0;
-    var medir = function () {
-      var r = cv.getBoundingClientRect(); dpr = Math.min(w.devicePixelRatio || 1, 2);
-      W = Math.max(1, r.width); H = Math.max(1, r.height); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(64, Math.max(26, W * H / 5200)));
-      nodos = [];
-      for (var i = 0; i < n; i++) {
-        var eje = i % 9 === 0;
-        nodos.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22, r: eje ? 3.4 + Math.random() * 2.4 : 1.1 + Math.random() * 1.5, eje: eje });
-      }
-    };
-    var pintar = function () {
-      cx.clearRect(0, 0, W, H);
-      var i, j, a, b, dx, dy, q, lim = W < 520 ? 92 : 118, lim2 = lim * lim;
-      for (i = 0; i < nodos.length; i++) {
-        a = nodos[i]; a.x += a.vx; a.y += a.vy;
-        if (a.x < -10) a.x = W + 10; else if (a.x > W + 10) a.x = -10;
-        if (a.y < -10) a.y = H + 10; else if (a.y > H + 10) a.y = -10;
-      }
-      cx.lineWidth = 1;
-      for (i = 0; i < nodos.length; i++) {
-        a = nodos[i];
-        for (j = i + 1; j < nodos.length; j++) {
-          b = nodos[j]; dx = a.x - b.x; dy = a.y - b.y; q = dx * dx + dy * dy;
-          if (q < lim2) {
-            cx.strokeStyle = 'rgba(255,255,255,' + ((1 - q / lim2) * (a.eje || b.eje ? .34 : .16)).toFixed(3) + ')';
-            cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
-          }
-        }
-      }
-      for (i = 0; i < nodos.length; i++) {
-        a = nodos[i];
-        if (a.eje) { cx.fillStyle = 'rgba(255,255,255,.14)'; cx.beginPath(); cx.arc(a.x, a.y, a.r * 2.6, 0, 6.2832); cx.fill(); }
-        cx.fillStyle = a.eje ? 'rgba(255,255,255,.92)' : 'rgba(255,255,255,.55)';
-        cx.beginPath(); cx.arc(a.x, a.y, a.r, 0, 6.2832); cx.fill();
-      }
-    };
-    var ciclo = function () { if (activo && enVista) { pintar(); raf = requestAnimationFrame(ciclo); } else raf = 0; };
-    var arrancar = function () { if (!raf && !quieto) raf = requestAnimationFrame(ciclo); };
-    medir(); pintar(); arrancar();
-    var tR; w.addEventListener('resize', function () { clearTimeout(tR); tR = setTimeout(function () { medir(); pintar(); }, 150); });
-    d.addEventListener('visibilitychange', function () { activo = !d.hidden; arrancar(); });
-    if ('IntersectionObserver' in w) new IntersectionObserver(function (es) { enVista = es[0].isIntersecting; arrancar(); }).observe(cv);
-  }
 })();
